@@ -1,0 +1,304 @@
+@define-color background #181916;
+@define-color surface #22231f;
+@define-color line #36382f;
+@define-color text #f6f2e8;
+@define-color muted #b4b1a3;
+@define-color accent #f9bd77;
+@define-color ink #25190e;
+
+window.dashboard,
+.compact {
+    background: @background;
+    color: @text;
+    font-family: "Adwaita Sans", sans-serif;
+    font-size: 13px;
+}
+
+.toolbar {
+    background: @background;
+    color: @text;
+    border-bottom: 1px solid @line;
+    box-shadow: none;
+    padding: 3px 8px;
+}
+
+.toolbar .brand {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.toolbar windowcontrols button,
+button.icon-button,
+button.utility-button,
+.plan-button > button {
+    background: transparent;
+    color: @muted;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.toolbar windowcontrols button:hover,
+button.icon-button:hover,
+button.utility-button:hover,
+.plan-button > button:hover,
+.plan-button > button:checked {
+    background: #30312a;
+    color: @text;
+}
+
+button.icon-button {
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 9px;
+    padding: 0;
+}
+
+button.utility-button,
+.plan-button > button {
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.plan-button > button {
+    background: #2b2d26;
+    border-color: @line;
+}
+
+.pace {
+    color: @text;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.plan-days {
+    padding: 6px;
+}
+
+.plan-days checkbutton {
+    padding: 3px 4px;
+}
+
+.plan-days check:checked {
+    background: @accent;
+    color: @ink;
+}
+
+.shortcut-hint {
+    color: @muted;
+    font-family: "Adwaita Mono", monospace;
+    font-size: 11px;
+}
+
+button.idle-review {
+    color: @accent;
+}
+
+button.session-row {
+    background: @surface;
+    color: @text;
+    border: 1px solid @line;
+    border-radius: 10px;
+    padding: 11px 12px;
+    box-shadow: none;
+}
+
+button.session-row:hover {
+    background: #30312a;
+}
+
+.session-date {
+    font-weight: 700;
+}
+
+.field-error {
+    color: #ffad9d;
+}
+
+button.icon-button:focus-visible,
+button.timer-action:focus-visible,
+button.session-row:focus-visible {
+    outline: 2px solid @accent;
+    outline-offset: 2px;
+}
+
+.dashboard-content {
+    padding: 16px;
+}
+
+.card {
+    background: @surface;
+    border: 1px solid @line;
+    border-radius: 15px;
+    padding: 17px 19px;
+}
+
+.timer-card {
+    background: linear-gradient(140deg, #2a2720, @surface 75%);
+    border-color: #41382b;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.secondary,
+.target {
+    color: @muted;
+    font-size: 12px;
+}
+
+.timer-value,
+.compact-value,
+.week-value,
+.day-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-value,
+.compact-value {
+    font-family: "Adwaita Mono", monospace;
+    font-weight: 600;
+}
+
+.timer-value {
+    font-size: 56px;
+    letter-spacing: -3px;
+}
+
+button.timer-action {
+    min-width: 88px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid @accent;
+    border-radius: 9px;
+    box-shadow: none;
+    background: @accent;
+    color: @ink;
+    font-weight: 700;
+}
+
+button.timer-action:hover,
+button.compact-action:hover {
+    background: #ffd39e;
+    color: @ink;
+}
+
+button.timer-action.running {
+    background: #322a21;
+    color: @accent;
+    border-color: #594635;
+}
+
+button.timer-action.running:hover {
+    background: #413326;
+}
+
+.status {
+    color: @muted;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-dot {
+    min-width: 7px;
+    min-height: 7px;
+    background: #77786b;
+    border-radius: 50%;
+}
+
+.running .status-dot {
+    background: @accent;
+}
+
+.status.running {
+    color: @accent;
+}
+
+.week-value {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.target {
+    font-size: 14px;
+}
+
+.week-progress trough,
+.week-progress progress {
+    min-height: 6px;
+    border: 0;
+    border-radius: 3px;
+}
+
+.week-progress trough {
+    background: #3a3b32;
+}
+
+.week-progress progress {
+    min-width: 3px;
+    background: @accent;
+}
+
+.week-progress trough.empty progress {
+    opacity: 0;
+}
+
+.week-divider {
+    background: @line;
+    min-height: 1px;
+    margin: 2px 0;
+}
+
+.day-track,
+.day-fill {
+    border-radius: 5px;
+}
+
+.day-track {
+    background: #32342b;
+}
+
+.day-fill {
+    background: #ae8157;
+}
+
+.current .day-fill {
+    background: @accent;
+}
+
+.day-name,
+.day-value {
+    color: @muted;
+    font-size: 11px;
+}
+
+.current .day-name,
+.current .day-value {
+    color: @accent;
+    font-weight: 700;
+}
+
+window.overlay-window {
+    background: transparent;
+}
+
+.compact {
+    border: 1px solid #494034;
+    border-radius: 13px;
+    padding: 11px 12px 11px 15px;
+}
+
+.compact-value {
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+
+button.compact-action {
+    min-width: 34px;
+    min-height: 34px;
+    background: @accent;
+    color: @ink;
+}
