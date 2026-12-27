@@ -62,6 +62,35 @@ Categories=Utility;
   while the app is open and tracking. Choose **Keep time** or **Skip idle time**.
   Skipping preserves the work tracked before and after the idle period.
 
+## Waybar
+
+Add `"custom/worktracker"` after the existing entries in `modules-left` in
+your Waybar configuration. Add the module definition below alongside your other
+modules, and replace the paths with your checkout location.
+
+```jsonc
+"custom/worktracker": {
+    "exec": "python3 \"/absolute/path/to/worktracker/waybar.py\"",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "on-click": "gtk-launch io.github.Rsendes.WorkTracker",
+    "on-click-right": "python3 \"/absolute/path/to/worktracker/waybar.py\" --toggle"
+}
+```
+
+The bar shows today’s tracked time. Hover for the weekly total, right-click to
+start or pause even with WorkTracker closed, and left-click to open the
+dashboard using the desktop launcher above.
+
+For an amber timer while tracking, add this to your Waybar stylesheet:
+
+```css
+#custom-worktracker.tracking {
+    color: #f9bd77;
+}
+```
+
 ## Local data
 
 WorkTracker saves sessions and weekly plans in
